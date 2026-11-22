@@ -2381,25 +2381,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &103594436
-RectTransform:
+--- !u!4 &103594436
+Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 103594435}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 90}
-  m_LocalScale: {x: 0.7589652, y: 0.7589652, z: 0.7589652}
+  m_LocalPosition: {x: 13.044076, y: 8.9, z: 90}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 0.7589652}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 13.044076, y: 5.402092}
-  m_SizeDelta: {x: 1920.0001, y: 1080}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &103594437
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -13028,7 +13024,6 @@ GameObject:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 103594436}
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 884386319}
@@ -13063,3 +13058,4 @@ SceneRoots:
   - {fileID: 2131090901}
   - {fileID: 63877515}
   - {fileID: 1042694647}
+  - {fileID: 103594436}
