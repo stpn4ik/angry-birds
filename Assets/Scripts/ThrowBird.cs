@@ -18,8 +18,11 @@ public class ThrowBird : MonoBehaviour
     public bool isLaunched;
     public Animator animator;
     public SlingshotBand slingshotBand;
+    public ParticleSystem p_s;
     void Start()
     {
+        p_s = gameObject.GetComponent<ParticleSystem>();
+        p_s.Stop();
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         startPosition = GameObject.Find("Slingshot/StartPosition").transform;
