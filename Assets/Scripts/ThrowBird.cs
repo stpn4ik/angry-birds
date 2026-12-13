@@ -19,13 +19,13 @@ public class ThrowBird : MonoBehaviour
     public Animator animator;
     public SlingshotBand slingshotBand;
     public ParticleSystem p_s;
-    void Start()
+    void Awake()
     {
+        startPosition = GameObject.Find("Slingshot/StartPosition").transform;
         p_s = gameObject.GetComponent<ParticleSystem>();
         p_s.Stop();
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
-        startPosition = GameObject.Find("Slingshot/StartPosition").transform;
         slingshotBand = GameObject.Find("Slingshot").GetComponent<SlingshotBand>();
         animator = GetComponent<Animator>();
         animator.SetBool("isFlying", false);
@@ -69,7 +69,7 @@ public class ThrowBird : MonoBehaviour
         }
         else
         {
-            
+
         }
 
     }

@@ -582,11 +582,11 @@ namespace CartoonFX
 					{
 						if (clearBehavior == ClearBehavior.Destroy)
 						{
-							GameObject.Destroy(this.gameObject);
+							GameObject.Destroy(this.gameObject.transform.parent.gameObject);
 						}
 						else
 						{
-							this.gameObject.SetActive(false);
+							this.gameObject.transform.parent.gameObject.SetActive(false);
 						}
 					}
 				}

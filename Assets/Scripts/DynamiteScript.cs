@@ -8,14 +8,20 @@ public class DynamiteScript : MonoBehaviour
     public float force = 10f;
     public float upwardsModifier = 0.5f;
     private Rigidbody2D rb;
+    public GameObject explosionEffect;
+    public GameObject tntSprite;
     // public Rigidbody rb;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        explosionEffect = GetComponentsInChildren<Transform>(includeInactive: true)[2].gameObject;
+        tntSprite = GetComponentsInChildren<Transform>(includeInactive: true)[1].gameObject;
     }
     public void Explode()
     {
+        tntSprite.SetActive(false);
+        explosionEffect.SetActive(true);
         StartCoroutine(ExplodeEffect());
     }
 
@@ -31,7 +37,6 @@ public class DynamiteScript : MonoBehaviour
             circleCollider.radius += 0.25f;
             yield return new WaitForSeconds(0.01f);
         }
-        Destroy(gameObject);
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
