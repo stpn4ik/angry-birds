@@ -123,6 +123,14 @@ public class ThrowBird : MonoBehaviour
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         Vector3 direction = mousePos - startPosition.position;
+        if (direction.x > 0)
+        {
+            direction = Vector3.zero;
+        }
+        else
+        {
+            direction.y = Mathf.Clamp(direction.y, direction.x * 1.73f, direction.x * -0.58f);
+        }
         showAim.ShowTrajectory(startPosition.position, -direction*force, rb.mass);
         if (direction.magnitude > maxPullDistance)
         {
