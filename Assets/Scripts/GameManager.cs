@@ -23,14 +23,30 @@ public class GameManager : MonoBehaviour
     public int pigsCount;
     public GameObject winPanel;
     public GameObject failPanel;
+    public CleanSpace cleanSpace;
 
+    void Awake()
+    {
+        cam = Camera.main.GetComponent<CameraController>();
+        GameObject canvas = GameObject.Find("Canvas");
+        Transform trCanvas = canvas.transform;
+        numText = GameObject.Find("Canvas/UI/Panel/Current level number").GetComponent<TextMeshProUGUI>();
+        pauseMenu = trCanvas.Find("Pause Menu").gameObject;
+        UIMenu = trCanvas.Find("UI").gameObject;
+        settingsMenu = trCanvas.Find("Settings").gameObject;
+        volumeSlider = canvas.GetComponentInChildren<Slider>(true);
+        winPanel = trCanvas.Find("Win Panel").gameObject;
+        failPanel = trCanvas.Find("Fail Panel").gameObject;
+    }
     void Start()
     {
+        cleanSpace = GameObject.Find("cleaner").GetComponent<CleanSpace>();
         birdIndex = 0;
-        LoadBird();
         numText.text = SceneManager.sceneCount.ToString();
         pigs = GameObject.FindGameObjectsWithTag("Pig");
         pigsCount = pigs.Length;
+        audioSource = cam.audioSource;
+        LoadBird();
     }
 
     void Update()
@@ -47,6 +63,8 @@ public class GameManager : MonoBehaviour
     {
         currentBird = birds[birdIndex];
         cam.bird = currentBird;
+        cam.isStopped = false;
+        cam.isFree = false;
         throwBird = currentBird.GetComponent<ThrowBird>();
         currentBird.transform.position = throwBird.startPosition.position;
         throwBird.InQueue(false);
@@ -145,6 +163,20 @@ public class GameManager : MonoBehaviour
     public void GoToNextLevel()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+    public IEnumerator WaitForASecond(Collider2D collider, BoxCollider2D otherCollider = null)
+    {
+        yield return new WaitForSeconds(2f);
+        print(collider.gameObject.name);
+        if (collider.CompareTag("Player"))
+        {
+            collider.gameObject.SetActive(false);
+            HandleBirdStopped();
+        }
+        else
+            Destroy(collider.gameObject);
+        if (otherCollider != null)
+            otherCollider.enabled = true;
     }
 
 }

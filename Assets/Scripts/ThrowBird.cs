@@ -18,13 +18,19 @@ public class ThrowBird : MonoBehaviour
     public bool isLaunched;
     public Animator animator;
     public SlingshotBand slingshotBand;
-    void Start()
+    public ParticleSystem p_s;
+    public ShowAim showAim;
+    void Awake()
     {
+        startPosition = GameObject.Find("Slingshot/StartPosition").transform;
+        p_s = gameObject.GetComponent<ParticleSystem>();
+        p_s.Stop();
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
-        startPosition = GameObject.Find("Slingshot/StartPosition").transform;
+        slingshotBand = GameObject.Find("Slingshot").GetComponent<SlingshotBand>();
         animator = GetComponent<Animator>();
         animator.SetBool("isFlying", false);
+        showAim = GetComponent<ShowAim>();
     }
 
     void Update()
@@ -51,17 +57,22 @@ public class ThrowBird : MonoBehaviour
                 if (isCursorInside && Input.GetMouseButtonDown(0))
                 {
                     StartDragging();
+
                 }
             }
             if (!hasStopped && (rb.linearVelocity.magnitude > -0.5f && rb.linearVelocity.magnitude < 0.5f) && isLaunched)
             {
                 hasStopped = true;
                 onStopped?.Invoke();
+                if (gameObject.transform.position.y < -2)
+                {
+                    Destroy(gameObject);
+                }
             }
         }
         else
         {
-            
+
         }
 
     }
@@ -104,6 +115,7 @@ public class ThrowBird : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Dynamic;
         Vector3 direction = transform.position - startPosition.position;
         rb.AddForce(direction * force * -1f, ForceMode2D.Impulse);
+        showAim.HideTrajectory();
     }
 
     void Drag()
@@ -111,6 +123,7 @@ public class ThrowBird : MonoBehaviour
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
         Vector3 direction = mousePos - startPosition.position;
+        showAim.ShowTrajectory(startPosition.position, -direction*force, rb.mass);
         if (direction.magnitude > maxPullDistance)
         {
             direction = direction.normalized * maxPullDistance;
