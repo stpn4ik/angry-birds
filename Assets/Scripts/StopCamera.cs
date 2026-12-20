@@ -16,7 +16,8 @@ public class StopCamera : MonoBehaviour
         if (collider.CompareTag("Player"))
         {
             cam.isFree = true;
-            cam.MoveCamera(center.gameObject);
+            cam.obj = center.gameObject;
+            cam.isStopped = true;
         }
     }
 }

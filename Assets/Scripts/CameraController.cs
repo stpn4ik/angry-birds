@@ -8,6 +8,8 @@ public class CameraController : MonoBehaviour
     public float sensitivity = 0.15f;
     public AudioSource audioSource;
     public Canvas canvas;
+    public bool isStopped = false;
+    public GameObject obj;
 
     void Start()
     {
@@ -31,6 +33,8 @@ public class CameraController : MonoBehaviour
         }
         if (!isFree)
             FollowBird();
+        if (isStopped)
+            MoveCamera(obj);
     }
     void FreeCamMoving()
     {

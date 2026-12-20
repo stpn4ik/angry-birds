@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     public int pigsCount;
     public GameObject winPanel;
     public GameObject failPanel;
+    public CleanSpace cleanSpace;
 
     void Awake()
     {
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
+        cleanSpace = GameObject.Find("cleaner").GetComponent<CleanSpace>();
         birdIndex = 0;
         numText.text = SceneManager.sceneCount.ToString();
         pigs = GameObject.FindGameObjectsWithTag("Pig");
@@ -61,6 +63,8 @@ public class GameManager : MonoBehaviour
     {
         currentBird = birds[birdIndex];
         cam.bird = currentBird;
+        cam.isStopped = false;
+        cam.isFree = false;
         throwBird = currentBird.GetComponent<ThrowBird>();
         currentBird.transform.position = throwBird.startPosition.position;
         throwBird.InQueue(false);
@@ -160,7 +164,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
-    public IEnumerator WaitForASecond(Collider2D collider)
+    public IEnumerator WaitForASecond(Collider2D collider, BoxCollider2D otherCollider = null)
     {
         yield return new WaitForSeconds(2f);
         print(collider.gameObject.name);
@@ -171,6 +175,8 @@ public class GameManager : MonoBehaviour
         }
         else
             Destroy(collider.gameObject);
+        if (otherCollider != null)
+            otherCollider.enabled = true;
     }
 
 }
